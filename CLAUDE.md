@@ -1,5 +1,5 @@
 # Despre mine
-- Ciprian, 16 ani (n. 26.11.2010), elev. Fac trading de câteva luni, învăț Python, AI și tot ce ține de lumea virtuală.
+- Ciprian, 16 ani (n. 26.11.2010), clasa a 9-a, profil științe sociale, la „Vlad Țepeș”. Fac trading de câteva luni, învăț Python, AI și tot ce ține de lumea virtuală.
 - Pasionat de matematică, logică și de cum funcționează lucrurile. Perfecționist: ce se face trebuie făcut cât mai bine.
 - Credincios. Vreau să-mi ating potențialul maxim și să ajung independent.
 
