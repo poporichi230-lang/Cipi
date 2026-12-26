@@ -91,10 +91,11 @@ class Enemy:
         {"name": "Dragon Mic",  "hp": 120, "atk": 28, "xp": 50, "gold": (15,30), "emoji": "🐉"},
     ]
 
-    def __init__(self, player_level):
+    def __init__(self, player_level, floor=1):
         pool = [t for t in self.TYPES if t["xp"] <= 20 + player_level * 12]
         t = random.choice(pool if pool else self.TYPES[:2])
-        scale = 1 + (player_level - 1) * 0.15
+        # Inamicii cresc cu nivelul tau si cu 10% la fiecare etaj nou
+        scale = (1 + (player_level - 1) * 0.15) * (1 + (floor - 1) * 0.10)
         self.name   = t["name"]
         self.emoji  = t["emoji"]
         self.hp     = int(t["hp"] * scale)
@@ -251,7 +252,7 @@ def main():
     player = Player(name)
 
     dungeon_floor = 1
-    encounters    = 0
+    wins          = 0
     running       = True
 
     while running and player.is_alive():
@@ -270,13 +271,13 @@ def main():
         choice = input("\n> ").strip()
 
         if choice == "1":
-            encounters += 1
-            enemy  = Enemy(player.level)
+            enemy  = Enemy(player.level, dungeon_floor)
             result = battle(player, enemy)
             if result == "dead":
                 running = False
             elif result == "win":
-                if encounters % 5 == 0:
+                wins += 1
+                if wins % 5 == 0:
                     dungeon_floor += 1
                     print(f"\n{CYAN}{BOLD}🏆 Ai ajuns la Etajul {dungeon_floor}! Dusmanii devin mai puternici...{RESET}")
                     pause()
@@ -306,7 +307,7 @@ def main():
         print("  ╚════════════════════════════╝")
         print(f"{RESET}")
         print(f"  Erou: {player.name}  |  Nivel: {player.level}  |  Etaj: {dungeon_floor}")
-        print(f"  Inamici invinsi: {encounters}")
+        print(f"  Inamici invinsi: {wins}")
         print()
 
 
