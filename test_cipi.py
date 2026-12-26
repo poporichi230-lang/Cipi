@@ -51,3 +51,10 @@ def test_summarise_top_words():
     top = dict(stats["top_5_words"])
     assert top["a"] == 3
     assert top["b"] == 2
+
+
+def test_word_frequency_romanian_letters():
+    freq = word_frequency("Știință și învățare, în țară. Știință!")
+    assert freq["știință"] == 2
+    assert freq["învățare"] == 1
+    assert freq["țară"] == 1

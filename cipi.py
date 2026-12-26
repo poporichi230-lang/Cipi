@@ -24,10 +24,10 @@ def sentence_count(text: str) -> int:
     return len([s for s in sentences if s.strip()])
 
 
-# TODO: implement word_frequency — return a Counter of how often each
-# lowercased word appears in text, ignoring punctuation.
 def word_frequency(text: str) -> Counter:
-    words = re.findall(r"[a-zA-Z']+", text.lower())
+    """Return how often each lowercased word appears, ignoring punctuation."""
+    # [^\W\d_] = orice litera, inclusiv ă, â, î, ș, ț
+    words = re.findall(r"[^\W\d_]+(?:'[^\W\d_]+)*", text.lower())
     return Counter(words)
 
 
